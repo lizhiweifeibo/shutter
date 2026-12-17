@@ -1,0 +1,11 @@
+# 新项目可复制一整项。url 可以写公开仓库的完整 https 地址。
+- title: "时间加权均值计算器"
+  type: "JavaScript"
+  description: "输入观测时间和值，查看每个时间点的梯形权重和对应的 R 代码。"
+  url: "/tools/weighted-mean.html"
+  action: "在线试算"
+- title: "SAS 双向核对示例"
+  type: "SAS"
+  description: "一份包含两张模拟数据表的程序，分别列出两侧独有的记录键。"
+  url: "/assets/check-keys.sas"
+  action: "获取 .sas 文件"

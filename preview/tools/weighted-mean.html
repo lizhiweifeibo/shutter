@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>时间加权均值计算器 · 统计编程手记</title>
+  <meta name="description" content="输入等长的时间序列和观测值，用梯形法计算时间加权均值，查看权重和 R 代码。">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="header">
+    <div class="wrap navrow">
+      <a class="brand" href="../index.html"><img src="../assets/mark.svg" width="33" height="33" alt="">Stat Notes</a>
+      <nav aria-label="主导航">
+        <a href="../index.html#notes">文章</a>
+        <a href="../index.html#projects">项目</a>
+        <a href="../about.html">关于</a>
+        
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap"><article class="prose">
+  <p class="kicker">Trapezoidal rule</p>
+  <h1>时间加权均值计算器</h1>
+  <p>假设相邻观测点间按直线变化。按时间升序输入两行数字，用逗号或空格分隔。计算在浏览器内完成，请只用模拟数据。</p>
+<noscript><p>交互计算需要启用 JavaScript。<a href="../notes/time-weights.html">查看手算过程和 R 示例</a></p></noscript>
+<form id="calc" class="form" hidden>
+  <label>观测时间（同一单位）<input type="text" id="times" autocomplete="off" spellcheck="false" value="0, 1, 4, 6, 8" required></label>
+  <label>观测值<input type="text" id="values" autocomplete="off" spellcheck="false" value="2, 7, 4, 8, 5" required></label>
+  <div class="buttons"><button type="submit">计算权重</button><button id="restore-example" type="button" class="secondary">恢复示例</button></div>
+</form>
+<p id="message" role="alert" hidden></p>
+<div id="results" hidden>
+  <div class="output" aria-live="polite" aria-atomic="true">
+    <span>时间加权均值<b id="weighted"></b></span>
+    <span>算术均值<b id="simple"></b></span>
+  </div>
+  <div class="table-wrap">
+    <table aria-label="权重与每个观测点的贡献">
+      <thead><tr><th scope="col">时间</th><th scope="col">观测值</th><th scope="col">权重</th><th scope="col">值 × 权重</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p class="small">总面积除以首末时间差即为时间加权均值。每个区间的时长由两端各分一半，以总时长归一化后得到权重。表中数值最多显示 8 位有效数字，计算使用舍入前的数值。</p>
+  <h2>用 R 复算</h2>
+  <pre><code id="r-snippet"></code></pre>
+  <p class="small">本工具演示确定性数值计算，不处理缺失值、模型估计、标准误或置信区间。</p>
+</div>
+<div class="back"><a href="../notes/time-weights.html">阅读权重推导</a>　<a href="../index.html#projects">全部项目</a></div>
+<script src="../assets/weights.js" defer></script>
+
+</article>
+</main>
+  <footer class="wrap footer"><span>Stat Notes</span><span>示例仅使用模拟数据</span></footer>
+</body>
+</html>
