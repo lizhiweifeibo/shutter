@@ -1,9 +1,0 @@
----
-layout: default
----
-<article class="prose">
-  <div class="metadata"><span>{{ page.topic | escape }}</span><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y.%m.%d" }}</time></div>
-  <h1>{{ page.title | escape }}</h1>
-  {{ content }}
-  <div class="back"><a href="{{ '/index.html' | relative_url }}#notes">全部文章</a></div>
-</article>
