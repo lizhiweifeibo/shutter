@@ -2,7 +2,7 @@
 layout: post
 title: "SAS日记：关于试验设计域 (Trial Design Domain)"
 topic: "SAS · SDTM"
-summary: "SDTM 的 TE 域在临床试验和统计编程中的作用。"
+summary: "SDTM的试验设计域在临床试验和统计编程中的作用。"
 ---
 ## 前言
 临床试验是前瞻性研究的一种，这意味着预先设计是至关重要的原则和特征。试验设计域，作为描述整个临床试验方案设计的一组数据集，  
